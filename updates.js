@@ -104,7 +104,8 @@ profileData.about += " 경기AI디지털배움터 주강사로서 Zoom을 활용
 profileData.positions = profileData.positions.map(x => x === "경기디지털배움터 주강사" ? "경기AI디지털배움터 주강사" : x);
 profileData.positions.push("AI Workshop 전문강사");
 profileData.contact.affiliation = profileData.contact.affiliation.replace("경기디지털배움터", "경기AI디지털배움터") + " · AI Workshop";
-profileData.career.find(x => x.title === "경기도AI디지털배움터 주강사").title = "경기AI디지털배움터 주강사 (바이브코딩·웹앱·풀스택 앱 개발)";
+const digitalCareer = profileData.career.find(x => x.title === "경기도AI디지털배움터 주강사");
+if (digitalCareer) digitalCareer.title = "경기AI디지털배움터 주강사 (바이브코딩·웹앱·풀스택 앱 개발)";
 profileData.career.push({date:"2026.04 ~ 현재", title:"AI Workshop 전문강사"});
 profileData.career.sort((a,b)=>b.date.localeCompare(a.date));
 profileData.expertise.find(x=>x.title === "AI·디지털").items = [
